@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using TMPro;
@@ -9,48 +10,85 @@ using UnityEngine.UI;
 
 
 public class NPCDialogueUI : MonoBehaviour
-    
 {
     [SerializeField] GameObject Textbox;
-    [SerializeField]  TMP_Text Texto;
+    [SerializeField] TMP_Text Texto;
     [SerializeField] float Timeletras;
+
+    [SerializeField] GameObject optionButtonPrefab;
+    [SerializeField] Transform optionsParent;
+
+    DialogueNode currentNode;
     List<string> dialogos;
     int Iterador = 0;
 
     public event Action OnFinish;
-    public void TextoVisible(List<string> textovisible)
+
+    public void StartDialogue(DialogueNode startNode)
+    {
+        Textbox.SetActive(true);
+        currentNode = startNode;
+        StartNode();
+    }
+
+    void StartNode()
     {
         Iterador = 0;
-        dialogos = textovisible;
+        dialogos = currentNode.dialogos;
+        ClearOptions();
         StartCoroutine(TextAppear(dialogos[Iterador], Texto, Timeletras));
-        Textbox.SetActive(true);
     }
-    
+
     public void Next()
     {
-        if (Texto.text == dialogos[Iterador])
-        {
-            Iterador++;
-            if (Iterador < dialogos.Count)
-            {
-
-                StartCoroutine(TextAppear(dialogos[Iterador], Texto, Timeletras));
-
-            }
-            else
-            {
-                Textbox.SetActive(false);
-                OnFinish?.Invoke();
-            }
-        }
-        else 
+        if (Texto.text != dialogos[Iterador])
         {
             StopAllCoroutines();
             Texto.text = dialogos[Iterador];
+            return;
         }
-      
+
+        Iterador++;
+
+        if (Iterador < dialogos.Count)
+        {
+            StartCoroutine(TextAppear(dialogos[Iterador], Texto, Timeletras));
+        }
+        else
+        {
+            ShowOptions();
+        }
     }
-    IEnumerator<WaitForSeconds> TextAppear(string textovisible, TMP_Text letravisible, float tiempo)
+
+    void ShowOptions()
+    {
+        if (currentNode.options == null || currentNode.options.Count == 0)
+        {
+            Textbox.SetActive(false);
+            OnFinish?.Invoke();
+            return;
+        }
+
+        foreach (var option in currentNode.options)
+        {
+            var btn = Instantiate(optionButtonPrefab, optionsParent);
+            btn.GetComponentInChildren<TMP_Text>().text = option.optionText;
+
+            btn.GetComponent<Button>().onClick.AddListener(() =>
+            {
+                currentNode = option.nextNode;
+                StartNode();
+            });
+        }
+    }
+
+    void ClearOptions()
+    {
+        foreach (Transform child in optionsParent)
+            Destroy(child.gameObject);
+    }
+
+    IEnumerator TextAppear(string textovisible, TMP_Text letravisible, float tiempo)
     {
         letravisible.text = "";
         foreach (char letra in textovisible)
@@ -58,16 +96,5 @@ public class NPCDialogueUI : MonoBehaviour
             letravisible.text += letra;
             yield return new WaitForSeconds(tiempo);
         }
-    }
-  
-    void Start()
-    {
-        
-    }
-
-    
-    void Update()
-    {
-        
     }
 }

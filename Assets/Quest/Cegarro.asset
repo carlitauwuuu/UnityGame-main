@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22366373d3775d2478732d4f34e6b629, type: 3}
   m_Name: Cegarro
   m_EditorClassIdentifier: Assembly-CSharp::Quests
-  questName: Cegarro
-  description: Dame cegarro
+  questName: Moneditas
+  description: 'He perdido 5 eurillos
+
+'
   ObjectiveCount: 5
   CurrentCount: 0
   questProgress: 0

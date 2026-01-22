@@ -3,21 +3,21 @@ using UnityEngine;
 
 public class NPCDialogue : MonoBehaviour
 {
-    [SerializeField] List<string> Dialogo;
-    [SerializeField] NPCDialogueUI DialogueUI;
-    [SerializeField] Quests Cegarro;
+    [SerializeField] DialogueNode startNode;
+    [SerializeField] NPCDialogueUI dialogueUI;
+    [SerializeField] Quests cegarro;
+
     public void Hablar()
     {
-        DialogueUI.TextoVisible(Dialogo);
-        DialogueUI.OnFinish += IniciarMisionCegarro;
+        dialogueUI.StartDialogue(startNode);
+        dialogueUI.OnFinish += IniciarMisionCegarro;
         Debug.Log("Hablando con NPC");
     }
 
-    public void IniciarMisionCegarro()
+    void IniciarMisionCegarro()
     {
-        Cegarro.StartQuest();
-        DialogueUI.OnFinish -= IniciarMisionCegarro;
-        Debug.Log("Iniciar mision");
+        cegarro.StartQuest();
+        dialogueUI.OnFinish -= IniciarMisionCegarro;
+        Debug.Log("Iniciar misión");
     }
-
 }
