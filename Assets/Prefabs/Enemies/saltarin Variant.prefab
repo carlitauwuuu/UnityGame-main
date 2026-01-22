@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2383831645156635489, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -47.59
+      value: -140.88
       objectReference: {fileID: 0}
     - target: {fileID: 2383831645156635489, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.6765074
+      value: -4.95
       objectReference: {fileID: 0}
     - target: {fileID: 2383831645156635489, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -48,19 +48,32 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2856912675148292076, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4034005043795411432, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_Name
       value: saltarin Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 5473964402806417346, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9033670392012776152, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: jumpForce
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 9033670392012776152, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: jumpCooldown
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1435840780599829039, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
+    - {fileID: 2079231855856144847, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
+    - {fileID: 8320136166733826433, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
+    - {fileID: 3478604987105859127, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
+    - {fileID: 7576754505775955216, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

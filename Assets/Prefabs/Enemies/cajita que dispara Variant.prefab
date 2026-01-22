@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2383831645156635489, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -56.56
+      value: -109.38
       objectReference: {fileID: 0}
     - target: {fileID: 2383831645156635489, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.6765074
+      value: -6.49
       objectReference: {fileID: 0}
     - target: {fileID: 2383831645156635489, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -51,6 +51,10 @@ PrefabInstance:
     - target: {fileID: 4034005043795411432, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: m_Name
       value: cajita que dispara Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7576754505775955216, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
+      propertyPath: cadencia
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9033670392012776152, guid: 901dd17c68b9f75439b02655f8cbae7f, type: 3}
       propertyPath: jumpForce

@@ -60,14 +60,4 @@ public class NPCDialogueUI : MonoBehaviour
         }
     }
   
-    void Start()
-    {
-        
-    }
-
-    
-    void Update()
-    {
-        
-    }
 }

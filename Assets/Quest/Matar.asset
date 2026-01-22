@@ -15,5 +15,5 @@ MonoBehaviour:
   questName: Matar
   description: Mata a 3 enemigos
   ObjectiveCount: 3
-  CurrentCount: 1
-  questProgress: 1
+  CurrentCount: 0
+  questProgress: 0
